@@ -18,8 +18,9 @@ Python (Pandas), SQL (SQLite), Power BI
 - `day3_clean_olist.py`: cleans the data and saves cleaned files
 - `day4_sql_olist.py`: loads the data into a SQLite database and checks table relationships
 - `day5_revenue_olist.py`: revenue analysis by month, category and state. Results are saved as CSV files (overall, revenue_by_month, revenue_by_category, revenue_by_state)
+- `day6_customers_olist.py`: customer analysis, repeat vs one-time buyers. Results are saved as CSV files (repeat_vs_onetime, orders_per_customer, days_to_second_order)
 
-To run a script, change the folder path at the top of the file to the folder on your computer where the dataset is saved, then run it with Python. Run them in order, Day 2 to Day 5.
+To run a script, change the folder path at the top of the file to the folder on your computer where the dataset is saved, then run it with Python. Run them in order, Day 2 to Day 6.
 
 ## Progress and findings
 
@@ -50,10 +51,20 @@ Delivered orders only, item price only (freight not included).
 - Best month: November 2017 (7,289 orders, 987,765 revenue)
 - Monthly, category and state totals all add up to the same number
 
+### Day 6: customers
+Delivered orders only. Each person is counted once using their unique customer ID.
+- 93,358 customers had at least one delivered order
+- 97.0% bought only once. 2,801 customers (3.0%) placed a second order
+- Repeat customers placed 2.11 orders on average. Most stopped at 2 (2,573 customers) and 19 placed 5 or more. The most orders from one person was 15
+- Revenue per customer: 260.05 for repeat customers vs 137.96 for one-time buyers. Average order value: 123.02 vs 137.96
+- Repeat customers bring 5.5% of revenue and one-time buyers 94.5%
+- Median time to the second order is 29 days. 50.4% of repeat customers ordered again within 30 days and 68.1% within 90 days
+- 30.5% placed the second order within a day of the first. Still to check whether these are real second purchases or one shopping trip split into two orders
+
 ## Planned next steps
-- Customer analysis: repeat vs one-time buyers
 - Delivery analysis: late deliveries and delivery time
 - Reviews analysis: how delays affect ratings
+- Check the orders placed within a day of the first order
 - Power BI dashboard
 - Final findings and recommendations
 

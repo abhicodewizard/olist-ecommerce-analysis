@@ -19,8 +19,9 @@ Python (Pandas), SQL (SQLite), Power BI
 - `day4_sql_olist.py`: loads the data into a SQLite database and checks table relationships
 - `day5_revenue_olist.py`: revenue analysis by month, category and state. Results are saved as CSV files (overall, revenue_by_month, revenue_by_category, revenue_by_state)
 - `day6_customers_olist.py`: customer analysis, repeat vs one-time buyers. Results are saved as CSV files (repeat_vs_onetime, orders_per_customer, days_to_second_order)
+- `day7_delivery_olist.py`: delivery time and late deliveries, overall, by state and by month. Results are saved as CSV files (overall_delivery, delivery_time_buckets, delivery_by_state, delivery_by_month)
 
-To run a script, change the folder path at the top of the file to the folder on your computer where the dataset is saved, then run it with Python. Run them in order, Day 2 to Day 6.
+To run a script, change the folder path at the top of the file to the folder on your computer where the dataset is saved, then run it with Python. Run them in order, Day 2 to Day 7.
 
 ## Progress and findings
 
@@ -61,9 +62,16 @@ Delivered orders only. Each person is counted once using their unique customer I
 - Median time to the second order is 29 days. 50.4% of repeat customers ordered again within 30 days and 68.1% within 90 days
 - 30.5% placed the second order within a day of the first. Still to check whether these are real second purchases or one shopping trip split into two orders
 
+### Day 7: delivery
+Delivered orders that have a delivery date (96,470 orders). Late means delivered after the estimated date.
+- Median delivery time is 10.2 days (average 12.6). 27.0% arrived within 7 days, 68.7% within 14 days, and 4.7% took more than 30 days
+- Median estimated delivery time is 23.2 days
+- 8.1% of orders (7,826) arrived late. The median late order was 5.8 days late
+- States with at least 100 orders (24 states): SP is fastest (median 7.2 days). AM is slowest (25.9 days) but only 4.1% of its orders were late. AL has the highest late share (23.9%), then MA (19.7%) and PI (16.0%)
+- Worst months by late share: March 2018 (21.4%), February 2018 (16.0%), November 2017 (14.3%). Best: June 2018 (1.4%)
+
 ## Planned next steps
-- Delivery analysis: late deliveries and delivery time
-- Reviews analysis: how delays affect ratings
+- Reviews analysis: how late deliveries affect ratings
 - Check the orders placed within a day of the first order
 - Power BI dashboard
 - Final findings and recommendations

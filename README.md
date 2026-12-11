@@ -20,8 +20,9 @@ Python (Pandas), SQL (SQLite), Power BI
 - `day5_revenue_olist.py`: revenue analysis by month, category and state. Results are saved as CSV files (overall, revenue_by_month, revenue_by_category, revenue_by_state)
 - `day6_customers_olist.py`: customer analysis, repeat vs one-time buyers. Results are saved as CSV files (repeat_vs_onetime, orders_per_customer, days_to_second_order)
 - `day7_delivery_olist.py`: delivery time and late deliveries, overall, by state and by month. Results are saved as CSV files (overall_delivery, delivery_time_buckets, delivery_by_state, delivery_by_month)
+- `day8_reviews_olist.py`: review scores vs late delivery, delivery time and state. Results are saved as CSV files (score_distribution, late_vs_on_time, score_by_lateness, score_by_delivery_time, score_by_state)
 
-To run a script, change the folder path at the top of the file to the folder on your computer where the dataset is saved, then run it with Python. Run them in order, Day 2 to Day 7.
+To run a script, change the folder path at the top of the file to the folder on your computer where the dataset is saved, then run it with Python. Run them in order, Day 2 to Day 8.
 
 ## Progress and findings
 
@@ -70,8 +71,16 @@ Delivered orders that have a delivery date (96,470 orders). Late means delivered
 - States with at least 100 orders (24 states): SP is fastest (median 7.2 days). AM is slowest (25.9 days) but only 4.1% of its orders were late. AL has the highest late share (23.9%), then MA (19.7%) and PI (16.0%)
 - Worst months by late share: March 2018 (21.4%), February 2018 (16.0%), November 2017 (14.3%). Best: June 2018 (1.4%)
 
+### Day 8: reviews
+Delivered orders with a delivery date and a review (95,824 orders). Some orders have more than one review, so only the most recent review of each order is used.
+- Average review score is 4.16. 59.2% of orders got 5 stars and 9.8% got 1 star
+- On-time orders: average score 4.29, 6.6% gave 1 star. Late orders: average score 2.57, 46.2% gave 1 star
+- Score by how late: 1 to 3 days late 3.77, 4 to 7 days 2.32, 8 to 14 days 1.74, more than 14 days 1.71
+- Score by delivery time: up to 7 days 4.42, more than 30 days 2.25
+- Lowest average scores by state (at least 100 reviewed orders): MA (3.83), AL (3.85), PA (3.91). Highest: SP (4.25)
+- Late deliveries and bad reviews go together. This does not prove lateness is the only cause
+
 ## Planned next steps
-- Reviews analysis: how late deliveries affect ratings
 - Check the orders placed within a day of the first order
 - Power BI dashboard
 - Final findings and recommendations

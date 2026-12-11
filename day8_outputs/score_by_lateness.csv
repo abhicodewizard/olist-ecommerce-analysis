@@ -1,0 +1,6 @@
+lateness,orders,avg_score,one_star_pct,four_five_star_pct
+on time or early,88163,4.29,6.59,82.79
+1 to 3 days late,2636,3.77,13.77,66.27
+4 to 7 days late,1773,2.32,53.02,27.86
+8 to 14 days late,1748,1.74,68.14,12.7
+more than 14 days late,1504,1.71,69.55,12.23

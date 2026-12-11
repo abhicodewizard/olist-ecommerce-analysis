@@ -1,0 +1,6 @@
+delivery_time,orders,avg_score,one_star_pct,four_five_star_pct
+up to 7 days,25933,4.42,5.33,86.23
+8 to 14 days,39997,4.31,6.5,83.41
+15 to 21 days,17582,4.14,8.45,78.42
+22 to 30 days,7882,3.61,18.68,62.93
+more than 30 days,4430,2.25,54.49,26.32

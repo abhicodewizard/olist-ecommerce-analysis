@@ -7,11 +7,20 @@ End-to-end analysis of a real Brazilian e-commerce dataset (Olist) using Python 
 2. Which customers come back, and which never do?
 3. Why do some orders get bad reviews?
 
+## Dashboard
+A 3-page Power BI dashboard built on top of the SQL results: sales overview, customers, and delivery and reviews. All headline numbers were checked against the SQL results and match.
+
+![Sales overview](dashboard/page1_sales.png)
+![Customers](dashboard/page2_customers.png)
+![Delivery and reviews](dashboard/page3_delivery_reviews.png)
+
+The DAX measures are in `olist_measures.dax` and the colour theme is in `olist_theme.json`.
+
 ## Dataset
 Brazilian E-Commerce Public Dataset by Olist, available on Kaggle (search for the name). It has 9 linked tables: customers, orders, order items, payments, reviews, products, sellers, geolocation and a category translation table. The raw data is not included in this repo. Download it from Kaggle and put it in a folder on your computer.
 
 ## Tools
-Python (Pandas), SQL (SQLite), Power BI
+Python (Pandas), SQL (SQLite), Power BI (DAX)
 
 ## Scripts
 - `day2_explore_olist.py`: explores all CSV files (rows, columns, missing values, duplicates)
@@ -21,8 +30,9 @@ Python (Pandas), SQL (SQLite), Power BI
 - `day6_customers_olist.py`: customer analysis, repeat vs one-time buyers. Results are saved as CSV files (repeat_vs_onetime, orders_per_customer, days_to_second_order)
 - `day7_delivery_olist.py`: delivery time and late deliveries, overall, by state and by month. Results are saved as CSV files (overall_delivery, delivery_time_buckets, delivery_by_state, delivery_by_month)
 - `day8_reviews_olist.py`: review scores vs late delivery, delivery time and state. Results are saved as CSV files (score_distribution, late_vs_on_time, score_by_lateness, score_by_delivery_time, score_by_state)
+- `day9_export_powerbi.py`: exports three clean tables (orders, order_items, dim_date) from the database for the Power BI model
 
-To run a script, change the folder path at the top of the file to the folder on your computer where the dataset is saved, then run it with Python. Run them in order, Day 2 to Day 8.
+To run a script, change the folder path at the top of the file to the folder on your computer where the dataset is saved, then run it with Python. Run them in order, Day 2 to Day 9.
 
 ## Progress and findings
 
@@ -80,9 +90,14 @@ Delivered orders with a delivery date and a review (95,824 orders). Some orders 
 - Lowest average scores by state (at least 100 reviewed orders): MA (3.83), AL (3.85), PA (3.91). Highest: SP (4.25)
 - Late deliveries and bad reviews go together. This does not prove lateness is the only cause
 
+### Day 9: Power BI dashboard
+- Exported orders, order items and a calendar table from the database and built a Power BI model with two relationships (orders to order items, calendar to orders)
+- Built the DAX measures in `olist_measures.dax` (revenue, orders, average order value, customers, repeat customers, late %, median delivery days, average review score, 1-star %)
+- Three pages: sales overview, customers, and delivery and reviews
+- Dashboard cards match the SQL results: revenue 13.22M, 96,478 delivered orders, average order value 137.04, 8.1% late, median delivery 10.2 days, average review score 4.16
+
 ## Planned next steps
 - Check the orders placed within a day of the first order
-- Power BI dashboard
 - Final findings and recommendations
 
 ## Author

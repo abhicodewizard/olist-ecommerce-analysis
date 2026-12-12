@@ -10,11 +10,9 @@ End-to-end analysis of a real Brazilian e-commerce dataset (Olist) using Python 
 ## Dashboard
 A 3-page Power BI dashboard built on top of the SQL results: sales overview, customers, and delivery and reviews. All headline numbers were checked against the SQL results and match.
 
-![Sales overview](dashboard/page1_sales.png)
-![Customers](dashboard/page2_customers.png)
-![Delivery and reviews](dashboard/page3_delivery_reviews.png)
-
-The DAX measures are in `olist_measures.dax` and the colour theme is in `olist_theme.json`.
+![Sales overview](dashboard/Sales_Overview.png)
+![Customers](dashboard/Customers.png)
+![Delivery and reviews](dashboard/Delivery_and_Reviews.png)
 
 ## Dataset
 Brazilian E-Commerce Public Dataset by Olist, available on Kaggle (search for the name). It has 9 linked tables: customers, orders, order items, payments, reviews, products, sellers, geolocation and a category translation table. The raw data is not included in this repo. Download it from Kaggle and put it in a folder on your computer.

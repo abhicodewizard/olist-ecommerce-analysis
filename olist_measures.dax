@@ -1,0 +1,128 @@
+// ======================================================================
+// Olist dashboard: DAX measures and calculated columns
+// Tables: orders, order_items, dim_date (from the Day 9 export)
+// All measures use delivered orders only, the same as Day 5 to Day 8.
+// How to add: Home > New measure (or Table tools > New column), paste ONE
+// block at a time, press Enter.
+// ======================================================================
+
+
+// ----------------------------------------------------------------------
+// PART 1: MEASURES (create these in the orders table)
+// ----------------------------------------------------------------------
+
+Delivered Orders =
+CALCULATE ( DISTINCTCOUNT ( orders[order_id] ), orders[order_status] = "delivered" )
+
+Total Revenue =
+CALCULATE ( SUM ( order_items[price] ), orders[order_status] = "delivered" )
+
+Avg Order Value =
+DIVIDE ( [Total Revenue], [Delivered Orders] )
+
+Customers =
+CALCULATE ( DISTINCTCOUNT ( orders[customer_unique_id] ), orders[order_status] = "delivered" )
+
+Repeat Customers =
+COUNTROWS (
+    FILTER (
+        VALUES ( orders[customer_unique_id] ),
+        CALCULATE (
+            DISTINCTCOUNT ( orders[order_id] ),
+            orders[order_status] = "delivered"
+        ) >= 2
+    )
+)
+
+Repeat Customer % =
+DIVIDE ( [Repeat Customers], [Customers] )
+
+Orders With Delivery Date =
+CALCULATE (
+    COUNTROWS ( orders ),
+    orders[order_status] = "delivered",
+    NOT ISBLANK ( orders[delivered_date] )
+)
+
+Late Orders =
+CALCULATE (
+    COUNTROWS ( orders ),
+    orders[order_status] = "delivered",
+    orders[is_late] = 1
+)
+
+Late % =
+DIVIDE ( [Late Orders], [Orders With Delivery Date] )
+
+Median Delivery Days =
+CALCULATE ( MEDIAN ( orders[delivery_days] ), orders[order_status] = "delivered" )
+
+Avg Review Score =
+CALCULATE ( AVERAGE ( orders[review_score] ), orders[order_status] = "delivered" )
+
+One Star % =
+DIVIDE (
+    CALCULATE (
+        COUNTROWS ( orders ),
+        orders[order_status] = "delivered",
+        orders[review_score] = 1
+    ),
+    CALCULATE (
+        COUNTROWS ( orders ),
+        orders[order_status] = "delivered",
+        NOT ISBLANK ( orders[review_score] )
+    )
+)
+
+Avg Score Late Orders =
+CALCULATE ( [Avg Review Score], orders[is_late] = 1 )
+
+Avg Score On Time Orders =
+CALCULATE ( [Avg Review Score], orders[is_late] = 0 )
+
+
+// ----------------------------------------------------------------------
+// PART 2: CALCULATED COLUMNS (create these in the orders table)
+// Used for the "review score by how late" chart.
+// ----------------------------------------------------------------------
+
+Lateness Group =
+SWITCH (
+    TRUE (),
+    ISBLANK ( orders[days_late] ), "No delivery date",
+    orders[days_late] <= 0, "On time or early",
+    orders[days_late] <= 3, "1 to 3 days late",
+    orders[days_late] <= 7, "4 to 7 days late",
+    orders[days_late] <= 14, "8 to 14 days late",
+    "More than 14 days late"
+)
+
+Lateness Sort =
+SWITCH (
+    TRUE (),
+    ISBLANK ( orders[days_late] ), 0,
+    orders[days_late] <= 0, 1,
+    orders[days_late] <= 3, 2,
+    orders[days_late] <= 7, 3,
+    orders[days_late] <= 14, 4,
+    5
+)
+
+// After creating both columns: click Lateness Group in the Data panel,
+// then Column tools > Sort by column > Lateness Sort.
+
+
+// ----------------------------------------------------------------------
+// CHECK VALUES (put each measure in a Card and compare)
+// Total Revenue ........... 13,221,498.11
+// Delivered Orders ........ 96,478
+// Avg Order Value ......... about 137.04
+// Customers ............... 93,358
+// Repeat Customers ........ 2,801  (Repeat Customer % about 3.0%)
+// Late % .................. about 8.1%   (Late Orders 7,826)
+// Median Delivery Days .... about 10.2
+// Avg Review Score ........ about 4.16
+// One Star % .............. about 9.8%
+// Avg Score Late Orders ... about 2.57
+// Avg Score On Time Orders. about 4.29
+// ======================================================================
